@@ -1,0 +1,23 @@
+# Control de versiones
+.git
+.gitignore
+
+# Entorno Python local
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+
+# Archivos sensibles — NUNCA incluir en la imagen
+.env
+secrets/
+credentials.json
+token.json
+app/data/
+
+# Documentación y herramientas de desarrollo
+*.md
+.cursor/

@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  gmail-alert:
+    build: .
+    container_name: gmail-alert
+    ports:
+      - "8080:5000"
+    env_file:
+      - .env                      # Variables no sensibles (REDIRECT_URI, etc.)
+    environment:
+      # Las variables definidas aquí sobreescriben las del .env si existe conflicto.
+      # FLASK_SECRET_KEY y API_KEY se leen del .env (nunca hardcodear aquí).
+      TOKEN_FILE: /app/data/token.json
+    secrets:
+      - google_credentials        # credentials.json de Google Cloud Console
+    volumes:
+      - token_data:/app/data      # Persistencia del token OAuth entre reinicios
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+# ---------------------------------------------------------------------------
+# Secrets
+# El archivo ./secrets/credentials.json debe existir antes de levantar el stack.
+# NUNCA subir esta carpeta al repositorio.
+# ---------------------------------------------------------------------------
+secrets:
+  google_credentials:
+    file: ./secrets/credentials.json
+
+# ---------------------------------------------------------------------------
+# Volúmenes
+# ---------------------------------------------------------------------------
+volumes:
+  token_data:

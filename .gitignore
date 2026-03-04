@@ -1,0 +1,21 @@
+# Entorno Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Archivos sensibles — NUNCA en el repositorio
+.env
+secrets/
+credentials.json
+token.json
+
+# Datos generados por la app
+app/data/
+alertas.txt
+
+# macOS
+.DS_Store
+._*
